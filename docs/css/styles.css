@@ -404,6 +404,17 @@ img {
   display: none;
 }
 
+.photo-dialog-images figure {
+  margin: 0;
+}
+
+.photo-dialog-images figcaption {
+  padding: 0.75rem 1rem 0;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
 .photo-carousel-count {
   margin: 0 0 1rem;
   color: var(--muted);

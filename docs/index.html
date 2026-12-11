@@ -26,6 +26,17 @@
             <h2 id="news-title">Ajankohtaista</h2>
             <div class="news-image-grid">
               <div class="news-image-card news-gallery-card">
+                <button class="news-gallery-button" type="button" id="openHamGallery" aria-haspopup="dialog">
+                  <span class="news-gallery-preview">
+                    <img src="assets/frontpage/kinkkikisat_2026/kk21.jpeg" alt="" loading="lazy" />
+                    <img src="assets/frontpage/kinkkikisat_2026/kk22.jpeg" alt="" loading="lazy" />
+                    <img src="assets/frontpage/kinkkikisat_2026/kk23.jpeg" alt="" loading="lazy" />
+                    <img src="assets/frontpage/kinkkikisat_2026/kk24.jpeg" alt="" loading="lazy" />
+                  </span>
+                  <span class="news-caption" data-i18n="hamGalleryLink">Kinkkukisat 2026 – katso kisakuvat</span>
+                </button>
+              </div>
+              <div class="news-image-card news-gallery-card">
                 <button class="news-gallery-button" type="button" id="openTournamentGallery" aria-haspopup="dialog">
                   <span class="news-gallery-preview">
                     <img src="assets/frontpage/psa_nallisport_2026/img1.jpeg" alt="" loading="lazy" />
@@ -36,10 +47,6 @@
                   <span class="news-caption" data-i18n="newsTournamentGallery">PSA Nallisport 2026 – katso turnauksen kuvat</span>
                 </button>
               </div>
-              <figure class="news-image-card">
-                <img src="assets/frontpage/kinkkukisat2026.jpeg" alt="Kinkkukisat 2026" loading="lazy" />
-                <figcaption class="news-caption" data-i18n="newsCaptionKinkkukisat">Kinkkukisat 2026</figcaption>
-              </figure>
               <figure class="news-image-card">
                 <img src="assets/frontpage/kepelit.jpeg" alt="Kepelit" loading="lazy" />
                 <figcaption class="news-caption" data-i18n="newsCaptionKepelit">Legendaariset keskiviikon peli-illat jatkuvat 2.9.2026!</figcaption>
@@ -66,6 +73,61 @@
                 </button>
               </div>
               <p class="photo-carousel-count" aria-live="polite" aria-atomic="true"><span data-i18n="galleryPhoto">Kuva</span> <span id="tournamentPhotoCount">1 / 4</span></p>
+            </dialog>
+            <dialog class="photo-dialog" id="hamGalleryDialog" aria-labelledby="hamGalleryTitle">
+              <div class="photo-dialog-header">
+                <h2 id="hamGalleryTitle" data-i18n="hamGalleryTitle">Kinkkukisat 2026</h2>
+                <button type="button" class="photo-dialog-close" id="closeHamGallery" data-i18n="galleryClose">Sulje</button>
+              </div>
+              <div class="photo-carousel">
+                <button type="button" class="photo-carousel-arrow" id="previousHamPhoto">
+                  <span aria-hidden="true">‹</span><span class="visually-hidden" data-i18n="galleryPrevious">Edellinen kuva</span>
+                </button>
+                <div class="photo-dialog-images">
+                  <figure>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk21.jpeg" alt="Kinkkukisojen kuninkaat Mikko ja Jaska." data-i18n-alt="hamPhoto21Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto21Caption">Kinkkukisojen kuninkaat Mikko &amp; Jaska</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk22.jpeg" alt="JP ja Matti hopealla." data-i18n-alt="hamPhoto22Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto22Caption">JP &amp; Matti hopealle</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk23.jpeg" alt="Harri ja Eikka pronssilla." data-i18n-alt="hamPhoto23Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto23Caption">Harri &amp; Eikka pronssia</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk24.jpeg" alt="Hannu ja Aleksi hännillä." data-i18n-alt="hamPhoto24Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto24Caption">Hannu &amp; Aleksi hännillä</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk1.jpeg" alt="Leo takoi itsensä kinkun äärelle." data-i18n-alt="hamPhoto1Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto1Caption">Leo takoi itsensä kinkun äärelle</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk2.jpeg" alt="Toni antoi hyvän vastuksen finaalissa, mutta joutui tyytymään salamiin." data-i18n-alt="hamPhoto2Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto2Caption">Toni antoi hyvän vastuksen finaalissa, mutta joutui tyytymään salamiin</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk3.jpeg" alt="Sami löi itsensä pronssille." data-i18n-alt="hamPhoto3Alt" loading="lazy" />
+                    <figcaption data-i18n="hamPhoto3Caption">Sami löi itsensä pronssille</figcaption>
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk_kaksarit.jpeg" alt="Kinkkukisojen kaksinpelikuvia." data-i18n-alt="hamPhotoDoublesAlt" loading="lazy" />
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kk_kaikki.jpeg" alt="Kinkkukisojen osallistujat." data-i18n-alt="hamPhotoGroupAlt" loading="lazy" />
+                  </figure>
+                  <figure hidden>
+                    <img src="assets/frontpage/kinkkikisat_2026/kinkkukisat2026.jpeg" alt="Kinkkukisat 2026 -kisakutsu." data-i18n-alt="hamPhotoInvitationAlt" loading="lazy" />
+                    <figcaption data-i18n="newsCaptionKinkkukisat">Kinkkukisat 2026</figcaption>
+                  </figure>
+                </div>
+                <button type="button" class="photo-carousel-arrow" id="nextHamPhoto">
+                  <span aria-hidden="true">›</span><span class="visually-hidden" data-i18n="galleryNext">Seuraava kuva</span>
+                </button>
+              </div>
+              <p class="photo-carousel-count" aria-live="polite" aria-atomic="true"><span data-i18n="galleryPhoto">Kuva</span> <span id="hamPhotoCount">1 / 10</span></p>
             </dialog>
           </section>
         </section>

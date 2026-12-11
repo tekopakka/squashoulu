@@ -21,6 +21,8 @@ const translations = {
     newsCaptionPerhekossi: "Perhekössi-tapahtuma järjestetään lauantaina 10.10.2026, tervetuloa mukaan!",
     newsTournamentGallery: "PSA Nallisport 2026 – katso turnauksen kuvat",
     tournamentGalleryTitle: "PSA Nallisport 2026",
+    hamGalleryLink: "Kinkkukisat 2026 – katso kisakuvat",
+    hamGalleryTitle: "Kinkkukisat 2026",
     galleryClose: "Sulje",
     galleryPrevious: "Edellinen kuva",
     galleryNext: "Seuraava kuva",
@@ -30,6 +32,23 @@ const translations = {
     tournamentPhoto3: "Valkopaitainen pelaaja ja palkintojenjakaja kättelevät.",
     tournamentPhoto4: "Kolme pelaajaa poseeraa palkintosekkien kanssa.",
     tournamentPhoto5: "Nallisport Open - PSA Satellite -tapahtumajuliste.",
+    hamPhoto21Caption: "Kinkkukisojen kuninkaat Mikko & Jaska",
+    hamPhoto22Caption: "JP & Matti hopealle",
+    hamPhoto23Caption: "Harri & Eikka pronssia",
+    hamPhoto24Caption: "Hannu & Aleksi hännillä",
+    hamPhoto1Caption: "Leo takoi itsensä kinkun äärelle",
+    hamPhoto2Caption: "Toni antoi hyvän vastuksen finaalissa, mutta joutui tyytymään salamiin",
+    hamPhoto3Caption: "Sami löi itsensä pronssille",
+    hamPhoto21Alt: "Kinkkukisojen kuninkaat Mikko ja Jaska.",
+    hamPhoto22Alt: "JP ja Matti hopealla.",
+    hamPhoto23Alt: "Harri ja Eikka pronssilla.",
+    hamPhoto24Alt: "Hannu ja Aleksi hännillä.",
+    hamPhoto1Alt: "Leo takoi itsensä kinkun äärelle.",
+    hamPhoto2Alt: "Toni antoi hyvän vastuksen finaalissa, mutta joutui tyytymään salamiin.",
+    hamPhoto3Alt: "Sami löi itsensä pronssille.",
+    hamPhotoDoublesAlt: "Kinkkukisojen kaksinpelikuvia.",
+    hamPhotoGroupAlt: "Kinkkukisojen osallistujat.",
+    hamPhotoInvitationAlt: "Kinkkukisat 2026 -kisakutsu.",
     aboutTitle: "Squash Oulussa",
     aboutClubTitle: "Oulun Squash Klubi",
     aboutClubIntro: "Oulun Squash Klubi (OSK) on vuonna 1976 perustettu oululainen squashseura. Seura tarjoaa squash-toimintaa kaikenikäisille ja -tasoisille pelaajille - aloittelijoista aktiiviharrastajiin ja kilpapelaajiin.",
@@ -180,6 +199,8 @@ const translations = {
     newsCaptionPerhekossi: "The Family Squash event will be held on Saturday, October 10, 2026. Welcome!",
     newsTournamentGallery: "PSA Nallisport 2026 – view tournament photos",
     tournamentGalleryTitle: "PSA Nallisport 2026",
+    hamGalleryLink: "Christmas Ham Tournament 2026 – view photos",
+    hamGalleryTitle: "Christmas Ham Tournament 2026",
     galleryClose: "Close",
     galleryPrevious: "Previous photo",
     galleryNext: "Next photo",
@@ -189,6 +210,23 @@ const translations = {
     tournamentPhoto3: "A player in a white shirt shakes hands with a presenter.",
     tournamentPhoto4: "Three players pose with their prize cheques.",
     tournamentPhoto5: "Nallisport Open - PSA Satellite event poster.",
+    hamPhoto21Caption: "Mikko & Jaska, champions of the Christmas Ham Tournament",
+    hamPhoto22Caption: "JP & Matti take silver",
+    hamPhoto23Caption: "Harri & Eikka take bronze",
+    hamPhoto24Caption: "Hannu & Aleksi finish at the bottom",
+    hamPhoto1Caption: "Leo battled his way to the ham",
+    hamPhoto2Caption: "Toni gave a good fight in the final, but had to settle for salamis",
+    hamPhoto3Caption: "Sami battled his way to bronze",
+    hamPhoto21Alt: "Mikko and Jaska, champions of the Christmas Ham Tournament.",
+    hamPhoto22Alt: "JP and Matti take silver.",
+    hamPhoto23Alt: "Harri and Eikka take bronze.",
+    hamPhoto24Alt: "Hannu and Aleksi finish at the bottom.",
+    hamPhoto1Alt: "Leo battled his way to the ham.",
+    hamPhoto2Alt: "Toni gave a good fight in the final, but had to settle for salamis.",
+    hamPhoto3Alt: "Sami battled his way to bronze.",
+    hamPhotoDoublesAlt: "Christmas Ham Tournament singles matches.",
+    hamPhotoGroupAlt: "Participants of the Christmas Ham Tournament.",
+    hamPhotoInvitationAlt: "Christmas Ham Tournament 2026 invitation.",
     aboutTitle: "Squash in Oulu",
     aboutClubTitle: "Oulu Squash Club",
     aboutClubIntro: "Oulu Squash Club (OSK) is a squash club based in Oulu, founded in 1976. The club offers squash activities for players of all ages and levels - from beginners to active hobby players and competitive athletes.",
@@ -563,28 +601,28 @@ function initMobileNavigation() {
   });
 }
 
-function initTournamentGallery() {
-  const dialog = document.getElementById("tournamentGallery");
-  const openButton = document.getElementById("openTournamentGallery");
-  const closeButton = document.getElementById("closeTournamentGallery");
-  const previousButton = document.getElementById("previousTournamentPhoto");
-  const nextButton = document.getElementById("nextTournamentPhoto");
-  const count = document.getElementById("tournamentPhotoCount");
+function initPhotoGallery({ dialogId, openButtonId, closeButtonId, previousButtonId, nextButtonId, countId }) {
+  const dialog = document.getElementById(dialogId);
+  const openButton = document.getElementById(openButtonId);
+  const closeButton = document.getElementById(closeButtonId);
+  const previousButton = document.getElementById(previousButtonId);
+  const nextButton = document.getElementById(nextButtonId);
+  const count = document.getElementById(countId);
   if (!dialog || !openButton || !closeButton || !previousButton || !nextButton || !count) return;
 
-  const images = Array.from(dialog.querySelectorAll(".photo-dialog-images img"));
-  if (images.length === 0) {
-    console.error("Tournament gallery has no images.");
+  const photos = Array.from(dialog.querySelector(".photo-dialog-images").children);
+  if (photos.length === 0) {
+    console.error(`Photo gallery "${dialogId}" has no photos.`);
     return;
   }
   let currentPhoto = 0;
 
   function showPhoto(index) {
-    currentPhoto = (index + images.length) % images.length;
-    images.forEach((image, imageIndex) => {
-      image.hidden = imageIndex !== currentPhoto;
+    currentPhoto = (index + photos.length) % photos.length;
+    photos.forEach((photo, photoIndex) => {
+      photo.hidden = photoIndex !== currentPhoto;
     });
-    count.textContent = `${currentPhoto + 1} / ${images.length}`;
+    count.textContent = `${currentPhoto + 1} / ${photos.length}`;
   }
 
   showPhoto(0);
@@ -615,7 +653,22 @@ function initTournamentGallery() {
 }
 
 async function initPage() {
-  initTournamentGallery();
+  initPhotoGallery({
+    dialogId: "tournamentGallery",
+    openButtonId: "openTournamentGallery",
+    closeButtonId: "closeTournamentGallery",
+    previousButtonId: "previousTournamentPhoto",
+    nextButtonId: "nextTournamentPhoto",
+    countId: "tournamentPhotoCount",
+  });
+  initPhotoGallery({
+    dialogId: "hamGalleryDialog",
+    openButtonId: "openHamGallery",
+    closeButtonId: "closeHamGallery",
+    previousButtonId: "previousHamPhoto",
+    nextButtonId: "nextHamPhoto",
+    countId: "hamPhotoCount",
+  });
   await Promise.all([
     loadFragment("siteHeader", "includes/header.html"),
     loadFragment("siteEvents", "includes/events.html"),
